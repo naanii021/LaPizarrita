@@ -116,9 +116,40 @@ main select option{background:#1d221a;color:#eef2e8}
 @media(max-width:700px){header{position:static;padding:10px 12px}nav{gap:5px}nav button{padding:8px 10px;font-size:13px;flex:1 1 auto}.hgrid{grid-template-columns:1fr 1fr;gap:10px}.hc{padding:14px;min-height:80px}.hc b{font-size:15px}.hc span{font-size:12.5px}.hc.big{grid-column:1/-1}}
 .dgbox .stp{flex-wrap:wrap!important}.two>*,.dgbox{min-width:0}.dgw svg{max-width:100%}.dgbox select.spd{padding:6px 8px}
 @media(max-width:700px){#sheet .two .dgw{max-width:240px;margin:0 auto}}
+
+/* ===== editor v2 ===== */
+#edsheet{background:#f2f4ee;padding:0 16px 16px}
+.edbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:8;background:#f2f4ee;padding:10px 0;border-bottom:1px solid #e1e5d8;margin-bottom:12px}
+.edbar .edt{font-size:18px}.edbar .sp{flex:1}.edbar .btn{min-height:40px}.edbar .btn.l{padding:10px 22px;font-size:15px}
+#editor .edwrap{gap:18px;align-items:flex-start}
+.edleft{flex:none;position:sticky;top:68px}
+#edcourt{position:static;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px #0003}
+#edview{margin:10px 0 4px;gap:4px;background:#e4e8db;padding:4px;border-radius:12px;display:flex;flex-wrap:nowrap}
+#edview .btn{flex:1;min-height:34px;font-size:12px;padding:6px 4px;background:transparent!important;color:#4c5246!important;border:0!important;box-shadow:none}
+#edview .btn.on{background:#fff!important;color:#0e0e0e!important;box-shadow:0 1px 4px #0003}
+.edfoot{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#6b6f66;align-items:center}
+#edpanel{flex:1;min-width:300px;max-height:none!important;overflow:visible!important}
+.edsec{background:#fff;border:1px solid #e1e5d8;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.edsec h5{margin:0 0 10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#7b8171}
+#edsteps{margin:0;gap:8px;align-items:center}
+#edsteps .btn{min-height:38px}#edsteps .num{width:40px;height:40px;border-radius:50%;padding:0;font-weight:800}
+#edsteps .sep{width:1px;height:26px;background:#dfe2d8;margin:0 2px}
+.tabs{display:flex;gap:2px;border-bottom:2px solid #e8ebe0;margin:-2px 0 12px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;font:inherit;font-weight:700;color:#80867a;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:#0e0e0e;border-color:var(--lime)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:5px;width:86px;padding:8px 4px 7px;border:2px solid #e1e5d8;border-radius:12px;background:#fff;color:#0e0e0e;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.tile .ic{width:46px;height:46px;border-radius:10px;background:#1f7a4d;display:grid;place-items:center}.tile .ic svg{width:36px;height:36px}
+.tile.on{border-color:#8fc400;background:#f3fbd0;box-shadow:0 0 0 2px #b6f000 inset}
+.tpl{margin-top:12px;padding-top:10px;border-top:1px dashed #dfe2d8}.tpl h6{margin:0 0 6px;font-size:12px;color:#6b6f66}
+#edinsp .insp{border:0;background:none;padding:0;margin:0}#edinsp .insp>b{display:block;margin-bottom:8px}
+#edinsp .hint{margin:0;color:#7b8171}
+details.ros{margin-top:10px}details.ros summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#4c5246}
+@media(orientation:portrait){.edleft{position:static;width:100%}#edcourt{margin:0 auto}}
+@media(max-width:700px){#edsheet{padding:0 8px 12px}.tile{width:calc(25% - 6px);min-width:70px}.edbar .edt{display:none}.edbar{gap:5px}.edbar .btn.sm{padding:6px 8px;font-size:12px}}
 /* hojas y ventanas se quedan claras (lectura/impresión) */
 .sheet,.picker .box{--ink:#0e0e0e;color:#0e0e0e;--line:#dfe2d8;--mut:#6b6f66;--card:#fff;--s2:#eef0e6}
-.sheet .btn{background:#0e0e0e;color:#fff;border-color:#0e0e0e}.sheet .btn.on,.sheet .btn.lime{background:var(--lime);color:#0e0e0e}
+.sheet .btn{background:#0e0e0e;color:#fff;border-color:#0e0e0e}.sheet .btn.on,.sheet .btn.lime,.sheet .btn.l{background:var(--lime);color:#0e0e0e;border-color:var(--lime)}
 .sheet .chip{background:#eef0e6;color:#0e0e0e}
 .sheet input,.sheet select,.sheet textarea{background:#fff;color:#0e0e0e;border-color:#dfe2d8}
 .sheet .blk,.sheet .card{background:#fff;color:#0e0e0e}
@@ -231,10 +262,15 @@ main select option{background:#1d221a;color:#eef2e8}
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="modal" id="picker"><div class="sheet" id="pk"></div></div>
-<div class="modal" id="editor"><div class="sheet" id="edsheet"><button class="x" id="edx">&times;</button><h3 style="margin:0 0 8px">Editor de esquema</h3>
-<div class="edwrap"><div id="edcourt" style="touch-action:none;width:340px;max-width:100%;flex:none;user-select:none;-webkit-user-select:none"></div>
-<div id="edpanel"><div class="tl" id="edsteps"></div><div class="tl" id="edopts"></div><div id="edtools"></div><div class="tl" id="edpen" hidden></div><div id="edinsp"></div><label class="hint"><input type="checkbox" id="edonlypen"> Solo lápiz (ignorar dedos y palma)</label> <span class="hint" id="edcnt"></span> <span class="hint" id="edmsg"></span><p class="hint">Elige una herramienta y toca la pista. Flechas y zonas: arrastra. Globo y rebote: arrastra el punto amarillo para curvar la trayectoria. Con Mover / editar toca cualquier elemento para editarlo.</p>
-<button class="btn l" id="edsave">Guardar esquema</button> <button class="btn g" id="edundo">Deshacer</button> <button class="btn g" id="edclear">Limpiar (mantiene jugadores)</button> <button class="btn g" id="edpng">Imagen</button> <button class="btn g" id="edgif">GIF</button> <button class="btn g" id="edcancel">Cancelar</button></div></div></div></div>
+<div class="modal" id="editor"><div class="sheet" id="edsheet">
+<div class="edbar"><b class="edt">Editor de esquema</b><span class="sp"></span><button class="btn g sm" id="edundo">&#8630; Deshacer</button><button class="btn g sm" id="edclear">Limpiar</button><button class="btn g sm" id="edpng">Imagen</button><button class="btn g sm" id="edgif">GIF</button><button class="btn g sm" id="edcancel">Cancelar</button><button class="btn l" id="edsave">Guardar</button></div>
+<button class="x" id="edx" hidden>&times;</button>
+<div class="edwrap"><div class="edleft"><div id="edcourt" style="touch-action:none;user-select:none;-webkit-user-select:none"></div><div class="tl" id="edview"></div><div class="edfoot"><span id="edcnt"></span><span id="edmsg"></span><label><input type="checkbox" id="edonlypen"> Solo lápiz (ignora dedos y palma)</label></div></div>
+<div id="edpanel">
+<section class="edsec"><h5>Animación · pasos</h5><div class="tl" id="edsteps"></div></section>
+<section class="edsec"><h5>Herramientas</h5><div id="edtools"></div><div class="tl" id="edpen" hidden></div><div id="edopts"></div></section>
+<section class="edsec" id="edinsp"></section>
+</div></div></div></div>
 <div id="pista"></div>
 
 <script>
@@ -749,12 +785,21 @@ async function saveDiagram(e,d){d=cleanD(d);
  if(e.custom){const v=VID.find(x=>x.id==e.id);if(v){v.diagram=d;try{if(DB)await DB.doc('videos/v'+v.id).set(v)}catch(_){}applyVideos(VID)}}
  else{ESQ[e.id]=d;try{if(DB)await DB.doc('esquemas/e'+safeId(e.id)).set({id:String(e.id),diagram:d})}catch(_){}applyEsq();render()}}
 // editor
-const TG=[['Seleccionar',[['move','Mover / editar'],['del','Borrar']]],
-['Dibujo libre',[['pen','Lápiz'],['eraser','Borrador']]],
+const ICO=k=>{const g=(inner,vb)=>`<svg viewBox="${vb||'0 0 24 24'}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`,W='stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+ if('ABCDE'.includes(k)&&k.length==1)return g(`<circle cx="12" cy="12" r="8" fill="${PCOL[k]}" stroke="#111" stroke-width="2"/>`);
+ if(k=='cone')return g('<polygon points="12,4 4.5,19 19.5,19" fill="#ff8a00"/>');
+ if(k.startsWith('i:'))return g(itemSvg({k:k.slice(2),x:0,y:0}),'-1.5 -1.5 3 3');
+ const M={move:`<path ${W} d="M6 3l12 10-5.5 1 3 6-2.5 1-3-6-4 4z"/>`,del:`<path ${W} d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>`,pen:`<path ${W} d="M4 20l1-5L16 4l4 4L9 19z"/>`,eraser:`<path ${W} d="M4 16l9-9 6 6-6 6H8zM13 19h7"/>`,zone:`<rect x="4" y="6" width="16" height="12" rx="2" fill="#ffd84d" fill-opacity=".35" stroke="#ffd84d" stroke-width="2" stroke-dasharray="3 2"/>`,text:'<text x="12" y="18" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="sans-serif">T</text>',
+ 'a:ball':'<path d="M3 19L19 6" stroke="#b6f000" stroke-width="3" stroke-linecap="round"/><path d="M21 4l-7 1 5 5z" fill="#fff"/>','a:lob':'<path d="M3 19Q8 2 19 7" fill="none" stroke="#b6f000" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 5"/><path d="M21 8l-7-1 3 6z" fill="#fff"/>','a:wall':'<path d="M3 18L12 6l9 12" fill="none" stroke="#b6f000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 4h18" stroke="#fff" stroke-width="2"/>','a:move':'<path d="M3 19L18 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/><path d="M21 5l-7 1 5 5z" fill="#fff"/>'};
+ return g(M[k]||'')};
+const TG=[['Mover',[['move','Mover / editar'],['del','Borrar']]],
 ['Jugadores',[['A','Lima'],['B','Blanco'],['C','Profe'],['D','Azul'],['E','Rosa']]],
 ['Material',[['cone','Cono'],['i:ball','Pelota'],['i:cart','Carro'],['i:hoop','Aro'],['i:ladder','Escalera'],['i:target','Diana'],['i:mark','Marca X']]],
-['Flechas',[['a:ball','Bola'],['a:lob','Globo'],['a:wall','Rebote pared'],['a:move','Movimiento']]],
+['Flechas',[['a:ball','Bola'],['a:lob','Globo'],['a:wall','Rebote'],['a:move','Movimiento']]],
+['Dibujo',[['pen','Lápiz'],['eraser','Borrador']]],
 ['Marcar',[['zone','Zona'],['text','Texto']]]];
+const TABI=t=>Math.max(0,TG.findIndex(g=>g[1].some(x=>x[0]==t)));
+function buildTools(){const g=TG[ED.tab];$('#edtools').innerHTML='<div class="tabs">'+TG.map((x,i)=>`<button data-tab="${i}" class="${i==ED.tab?'on':''}">${x[0]}</button>`).join('')+'</div><div class="tiles">'+g[1].map(([k,n])=>`<button class="tile" data-tool="${k}"><span class="ic">${ICO(k)}</span>${n}</button>`).join('')+'</div>'}
 const PTPL=[['Profe + 2 alumnos',[['C',5,4,''],['A',3,16.5,'A1'],['A',7,16.5,'A2']]],['3 alumnos',[['A',3,16.5,'A1'],['A',7,16.5,'A2'],['B',5,3.5,'B1']]],['4 · dos parejas',[['A',3,16.5,'A1'],['A',7,16.5,'A2'],['B',3,3.5,'B1'],['B',7,3.5,'B2']]],['Profe + 3 alumnos',[['C',5,4,''],['A',2.5,16.5,'A1'],['A',5,16.5,'A2'],['A',7.5,16.5,'A3']]]];
 const tplPl=i=>PTPL[i][1].map(q=>{const o={x:q[1],y:q[2],t:q[0]};if(q[3])o.n=q[3];return o});
 const LK={p:'players',c:'cones',i:'items',t:'texts',z:'zones',a:'arrows'};
@@ -762,16 +807,16 @@ const emptyF=()=>({players:[],arrows:[],cones:[],items:[],zones:[],texts:[],stro
 const cf=()=>ED.frames[ED.fr];
 const strip=f=>({players:f.players,arrows:f.arrows,cones:f.cones,items:f.items||[],zones:f.zones||[],texts:f.texts||[],strokes:f.strokes||[]});
 const selObj=()=>ED&&ED.sel?cf()[LK[ED.sel.t]][ED.sel.i]:null;
-function openEditor(d0,onSave,quick){const c=cleanD(d0);ED={frames:[strip(c),...c.steps.map(strip)],fr:0,tool:'move',onSave,drag:null,hist:[],col:'#ffffff',w:.25,zc:ZCOL[0],pen:false,playing:false,stop:null,sel:null,typing:false,view:c.view||'full',quick:!!quick};$('#edsave').textContent=quick?'Terminar':'Guardar esquema';
+function openEditor(d0,onSave,quick){const c=cleanD(d0);ED={frames:[strip(c),...c.steps.map(strip)],fr:0,tool:'move',onSave,drag:null,hist:[],col:'#ffffff',w:.25,zc:ZCOL[0],pen:false,playing:false,stop:null,sel:null,typing:false,view:c.view||'full',quick:!!quick};$('#edsave').textContent=quick?'Terminar':'Guardar';
  const f0=ED.frames[0];if(!f0.players.length&&!f0.arrows.length&&!f0.items.length)f0.players=tplPl(0);
- $('#edtools').innerHTML=TG.map(([g,ts])=>`<div class="tg"><span class="hint">${g}</span><div class="tl">${ts.map(([k,n])=>`<button class="btn g" data-tool="${k}">${'ABCDE'.includes(k)&&k.length==1?`<i class="pc" style="background:${PCOL[k]}"></i>`:''}${n}</button>`).join('')}</div></div>`).join('');
+ ED.tab=0;buildTools();
  $('#edonlypen').checked=false;$('#edmsg').textContent='';buildInsp();renderED();$('#editor').classList.add('on')}
 function selSvg(){const s=ED.sel;if(!s)return '';const o=cf()[LK[s.t]][s.i];if(!o)return '';const Y='#ffd84d',ring=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${Y}" stroke-width=".13" stroke-dasharray=".3 .2"/>`;
  if(s.t=='p')return ring(o.x,o.y,.95);if(s.t=='i')return ring(o.x,o.y,o.k=='ladder'?1.5:.95);if(s.t=='c')return ring(o[0],o[1],.7);
  if(s.t=='t'){const w=Math.max(1,o.s.length*TSZ[o.z]*.55);return `<rect x="${o.x-w/2-.2}" y="${o.y-TSZ[o.z]-.1}" width="${w+.4}" height="${TSZ[o.z]+.45}" fill="none" stroke="${Y}" stroke-width=".1" stroke-dasharray=".3 .2"/>`}
  if(s.t=='z')return `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="none" stroke="${Y}" stroke-width=".12" stroke-dasharray=".3 .2"/><circle cx="${o.x+o.w}" cy="${o.y+o.h}" r=".4" fill="${Y}" stroke="#111" stroke-width=".07"/>`;
  let r=ring(o.a[0],o.a[1],.4)+ring(o.b[0],o.b[1],.4);if(o.k=='lob'||o.k=='wall'||o.c){const c=arrC(o);r+=`<circle cx="${c[0]}" cy="${c[1]}" r=".38" fill="${Y}" stroke="#111" stroke-width=".07"/>`}if(o.bt){const q=ptAt(arrPts(o),o.bt);r+=`<circle cx="${q[0]}" cy="${q[1]}" r=".5" fill="none" stroke="#4dd2ff" stroke-width=".14"/>`}return r}
-function sizeED(){if(!ED)return;const vb=VB[ED.view]||VB.full,a=vb[2]/vb[3],land=innerWidth>innerHeight,w=land?Math.min(innerWidth*.56,(innerHeight-64)*a):Math.min(innerWidth-28,innerHeight*.72*a);$('#edcourt').style.width=Math.floor(w)+'px'}
+function sizeED(){if(!ED)return;const vb=VB[ED.view]||VB.full,a=vb[2]/vb[3],land=innerWidth>innerHeight,w=land?Math.min(innerWidth*.46,(innerHeight-150)*a):Math.min(innerWidth-24,innerHeight*.62*a);$('#edcourt').style.width=Math.floor(w)+'px'}
 addEventListener('resize',sizeED);
 async function edPng(){if(!ED)return;const vb=VB[ED.view]||VB.full,W=1200,H=Math.round(W*vb[3]/vb[2]);let svg=court(Object.assign({},cf(),{view:ED.view}),{}).replace(/^<svg([^>]*)>/,(m,a)=>`<svg${a} width="${W}" height="${H}"><rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="#1f7a4d"/>`);
  const img=new Image();await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(img,0,0,W,H);
@@ -782,27 +827,28 @@ function renderED(){sizeED();const f=cf();let h=court(Object.assign({},f,{view:E
  let ov='';if(ED.fr>0)ov+=ED.frames[ED.fr-1].players.map(p=>`<circle cx="${p.x}" cy="${p.y}" r=".65" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".1" stroke-dasharray=".25 .2"/>`).join('');
  ov+=selSvg();h=h.replace('</svg>',ov+'</svg>');
  $('#edcourt').innerHTML=h;
- document.querySelectorAll('#edtools .btn').forEach(b=>b.classList.toggle('on',b.dataset.tool==ED.tool));
+ document.querySelectorAll('#edtools .tile').forEach(b=>b.classList.toggle('on',b.dataset.tool==ED.tool));
  const pe=$('#edpen');pe.hidden=!(ED.tool=='pen'||ED.tool=='zone');
  if(ED.tool=='zone')pe.innerHTML='<span class="hint">Color de zona:</span>'+ZCOL.map(c=>`<button class="btn g${ED.zc==c?' on':''}" data-zc="${c}" style="background:${c};width:34px;height:34px;padding:0;border:2px solid ${ED.zc==c?'#000':'#ccc'}"></button>`).join('')+'<span class="hint">Arrastra en la pista para dibujar la zona.</span>';
  else pe.innerHTML=COLW.map(c=>`<button class="btn g${ED.col==c?' on':''}" data-col="${c}" style="background:${c};width:34px;height:34px;padding:0;border:2px solid ${ED.col==c?'#000':'#ccc'}"></button>`).join('')+[[.12,'Fina'],[.25,'Media'],[.45,'Gruesa']].map(([w,n])=>`<button class="btn g${ED.w==w?' on':''}" data-w="${w}">${n}</button>`).join('');
- $('#edsteps').innerHTML='<span class="hint">Paso:</span>'+ED.frames.map((_,i)=>`<button class="btn g${i==ED.fr?' on':''}" data-fr="${i}">${i+1}</button>`).join('')+(ED.frames.length<8?'<button class="btn g" data-edact="addstep">+ Paso</button>':'')+(ED.frames.length>1?'<button class="btn g" data-edact="delstep">Quitar paso</button><button class="btn g" data-edact="play">&#9654; Reproducir</button>'+[[.5,'0,5×'],[1,'1×'],[2,'2×']].map(([v,n])=>`<button class="btn g sm${(ED.spd||1)==v?' on':''}" data-spd="${v}">${n}</button>`).join('')+`<button class="btn g sm${ED.loop?' on':''}" data-edact="loop">Bucle</button>`:'');
- $('#edopts').innerHTML='<span class="hint">Jugadores:</span>'+PTPL.map((t,i)=>`<button class="btn g sm" data-tpl="${i}">${t[0]}</button>`).join('')+'<button class="btn g sm" data-tpl="x">Sin jugadores</button><span class="hint" style="margin-left:6px">Vista:</span>'+[['full','Pista completa'],['bot','Media (abajo)'],['top','Media (arriba)'],['net','Zona de red'],['blank','Sin pista']].map(([k,n])=>`<button class="btn g sm${ED.view==k?' on':''}" data-view="${k}">${n}</button>`).join('');
+ $('#edsteps').innerHTML=ED.frames.map((_,i)=>`<button class="btn g num${i==ED.fr?' on':''}" data-fr="${i}">${i+1}</button>`).join('')+(ED.frames.length<8?'<button class="btn g sm" data-edact="addstep">+ Paso</button>':'')+(ED.frames.length>1?'<button class="btn g sm" data-edact="delstep">Quitar paso</button><i class="sep"></i><button class="btn l sm" data-edact="play">&#9654; Reproducir</button>'+[[.5,'0,5×'],[1,'1×'],[2,'2×']].map(([v,n])=>`<button class="btn g sm${(ED.spd||1)==v?' on':''}" data-spd="${v}">${n}</button>`).join('')+`<button class="btn g sm${ED.loop?' on':''}" data-edact="loop">&#8635; Bucle</button>`:'<span class="hint">Pulsa «+ Paso» para animar el movimiento.</span>');
+ $('#edview').innerHTML=[['full','Completa'],['bot','Media ↓'],['top','Media ↑'],['net','Red'],['blank','Sin pista']].map(([k,n])=>`<button class="btn g sm${ED.view==k?' on':''}" data-view="${k}">${n}</button>`).join('');
+ $('#edopts').innerHTML=ED.tab==1?'<div class="tpl"><h6>Colocar grupo de jugadores</h6><div class="tl" style="margin:0">'+PTPL.map((t,i)=>`<button class="btn g sm" data-tpl="${i}">${t[0]}</button>`).join('')+'<button class="btn g sm" data-tpl="x">Sin jugadores</button></div>'+rosBox()+'</div>':'';
  const n=f.players.length;$('#edcnt').textContent='Jugadores en este paso: '+n+(n<3?' (lo habitual son 3 o más)':'')}
-function buildInsp(){const el=$('#edinsp');if(!ED||!ED.sel||!selObj()){el.innerHTML='<p class="hint" style="margin:6px 0">Con <b>Mover / editar</b> toca un elemento para cambiar su tipo, etiqueta o color, duplicarlo o borrarlo.</p>'+rosBox();return}
- const o=selObj(),t=ED.sel.t,B=(a,v,l,on)=>`<button class="btn g sm${on?' on':''}" data-${a}="${v}">${l}</button>`;let h='<div class="insp">',nm={p:'Jugador',c:'Cono',i:'Material',t:'Texto',z:'Zona',a:'Flecha'}[t];h+=`<b>Editando: ${nm}</b><div class="tl">`;
+function buildInsp(){const el=$('#edinsp');if(!ED||!ED.sel||!selObj()){el.innerHTML='<h5>Elemento seleccionado</h5><p class="hint">'+(ED&&ED.tool=='move'?'Toca un jugador, flecha, cono, zona o texto en la pista para editarlo.':'Usa la pestaña «Mover» para tocar y editar elementos.')+'</p>';return}
+ const o=selObj(),t=ED.sel.t,B=(a,v,l,on)=>`<button class="btn g sm${on?' on':''}" data-${a}="${v}">${l}</button>`;let h='<h5>Elemento seleccionado</h5><div class="insp">',nm={p:'Jugador',c:'Cono',i:'Material',t:'Texto',z:'Zona',a:'Flecha'}[t];h+=`<b>Editando: ${nm}</b><div class="tl">`;
  if(t=='p'){h+=['A','B','C','D','E'].map(k=>B('ip',k,`<i class="pc" style="background:${PCOL[k]}"></i>${{A:'Lima',B:'Blanco',C:'Profe',D:'Azul',E:'Rosa'}[k]}`,o.t==k)).join('')+`</div><div class="tl"><input id="edlab" maxlength="3" placeholder="Etiqueta (A1, B2...)" value="${escT(o.n||'')}" style="width:140px;padding:8px;border:1px solid #ccc;border-radius:8px"><input id="edname" maxlength="12" placeholder="Nombre alumno" value="${escT(o.nm||'')}" style="width:150px;padding:8px;border:1px solid #ccc;border-radius:8px"></div><div class="tl"><span class="hint">Alumnos:</span>`+ROS.get().map(n=>B('rn',n,escT(n),o.nm==n)).join('')+B('rn','','Sin nombre',!o.nm)}
  else if(t=='a'){h+=[['ball','Bola'],['lob','Globo'],['wall','Rebote'],['move','Movimiento']].map(([k,n])=>B('ik',k,n,o.k==k)).join('')+`</div><div class="tl"><span class="hint">Orden:</span>`+B('in','','–',!o.n)+[1,2,3,4,5].map(k=>B('in',k,k,o.n==k)).join('')+`</div><div class="tl">`+(o.k=='move'?'':`<span class="hint">Altura:</span>`+B('ih','b','Baja',!o.h&&o.k!='lob')+B('ih','m','Media',o.h=='m')+B('ih','a','Alta',o.h=='a'||o.k=='lob')+`<span class="hint">Bote:</span>`+B('ibt','0','No',!o.bt)+B('ibt','1','Sí',!!o.bt))+(o.k=='lob'||o.k=='wall'?'':`<span class="hint">Trazo:</span>`+B('icv','0','Recto',!o.c)+B('icv','1','Curvo',!!o.c))}
  else if(t=='z'){h+=ZCOL.map(c=>`<button class="btn g${o.c==c?' on':''}" data-iz="${c}" style="background:${c};width:34px;height:34px;padding:0;border:2px solid ${o.c==c?'#000':'#ccc'}"></button>`).join('')+`</div><div class="tl"><input id="edlab" maxlength="18" placeholder="Nombre de la zona" value="${escT(o.l||'')}" style="width:200px;padding:8px;border:1px solid #ccc;border-radius:8px"> <span class="hint">Arrastra el punto amarillo para cambiar el tamaño</span>`}
  else if(t=='t'){h+=`<input id="edtxt" maxlength="24" value="${escT(o.s)}" style="width:200px;padding:8px;border:1px solid #ccc;border-radius:8px">`+[[1,'S'],[2,'M'],[3,'L']].map(([k,n])=>B('is',k,n,o.z==k)).join('')}
- h+=`</div>`+(t=='p'?rosBox():'')+`<div class="tl"><button class="btn g sm" data-iact="dup">Duplicar</button><button class="btn g sm" data-iact="del">Borrar</button><button class="btn g sm" data-iact="desel">Listo</button></div></div>`;el.innerHTML=h}
+ h+=`</div><div class="tl"><button class="btn g sm" data-iact="dup">Duplicar</button><button class="btn g sm" data-iact="del">Borrar</button><button class="btn g sm" data-iact="desel">Listo</button></div></div>`;el.innerHTML=h}
 function setSel(s){ED.sel=s;ED.typing=false;buildInsp();renderED()}
 function edDel(){const s=ED.sel;if(!s)return;edSnap();cf()[LK[s.t]].splice(s.i,1);setSel(null)}
 function edDup(){const s=ED.sel,o=selObj();if(!o)return;edSnap();const l=cf()[LK[s.t]],m=v=>Math.min(10.5,v+1),n=Array.isArray(o)?[m(o[0]),m(o[1])]:JSON.parse(JSON.stringify(o));
  if(s.t=='a'){n.a=[m(n.a[0]),m(n.a[1])];n.b=[m(n.b[0]),m(n.b[1])];if(n.c)n.c=[m(n.c[0]),m(n.c[1])]}else if(!Array.isArray(n)){n.x=m(n.x);n.y=m(n.y)}
  l.push(n);setSel({t:s.t,i:l.length-1})}
 const ROS={get(){try{return JSON.parse(localStorage.getItem('norba-roster')||'[]')}catch(_){return window._ros||[]}},set(a){window._ros=a;try{localStorage.setItem('norba-roster',JSON.stringify(a))}catch(_){}}};
-const rosBox=()=>{const r=ROS.get();return `<div class="tl" style="margin-top:6px"><span class="hint">Mis alumnos:</span><input id="edroster" value="${escT(r.join(', '))}" placeholder="Lucía, Marta, Pepe..." style="width:210px;padding:8px;border:1px solid #ccc;border-radius:8px"><button class="btn g sm" data-iact="saveroster">Guardar lista</button></div>`};
+const rosBox=()=>{const r=ROS.get();return `<details class="ros"${r.length?'':' open'}><summary>Mis alumnos (${r.length})</summary><div class="tl" style="margin-top:8px"><input id="edroster" value="${escT(r.join(', '))}" placeholder="Lucía, Marta, Pepe..." style="width:210px;padding:8px;border:1px solid #ccc;border-radius:8px"><button class="btn g sm" data-iact="saveroster">Guardar lista</button></div></details>`};
 const edFull=()=>{const fs=ED.frames.map(strip);return Object.assign({},fs[0],{steps:fs.slice(1)},ED.view!='full'?{view:ED.view}:{})};
 function edPt(ev,fine){const r=$('#edcourt svg').getBoundingClientRect(),vb=VB[ED.view]||VB.full;const cl=(v,a,b)=>Math.max(a,Math.min(b,v));const x=cl(vb[0]+(ev.clientX-r.left)/r.width*vb[2],-.5,10.5),y=cl(vb[1]+(ev.clientY-r.top)/r.height*vb[3],-.5,20.5);const k=fine?100:4;return [Math.round(x*k)/k,Math.round(y*k)/k]}
 function segD(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
@@ -830,12 +876,14 @@ $('#edsteps').addEventListener('click',e=>{if(!ED)return;const b=e.target.closes
  else if(b.dataset.edact=='delstep'){edSnap();ED.frames.splice(ED.fr,1);ED.fr=Math.max(0,ED.fr-1);ED.sel=null;buildInsp()}
  else if(b.dataset.edact=='play'){ED.playing=true;ED.sel=null;ED.stop=playD(edFull(),f=>{$('#edcourt').innerHTML=court(f,{})},()=>ED&&ED.playing,()=>{if(ED){ED.playing=false;ED.fr=ED.frames.length-1;buildInsp();renderED()}},{speed:ED.spd||1,loop:ED.loop});b.textContent='■ Parar';b.dataset.edact='stopplay';return}
  renderED()});
-$('#edtools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b||!ED||ED.playing)return;ED.tool=b.dataset.tool;if(ED.tool!='move')ED.sel=null;buildInsp();renderED()});
+$('#edtools').addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if(tb&&ED&&!ED.playing){ED.tab=+tb.dataset.tab;ED.tool=TG[ED.tab][1][0][0];ED.sel=null;buildTools();buildInsp();renderED();return}const b=e.target.closest('[data-tool]');if(!b||!ED||ED.playing)return;ED.tool=b.dataset.tool;if(ED.tool!='move')ED.sel=null;buildInsp();renderED()});
 $('#edpen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ED)return;if(b.dataset.col)ED.col=b.dataset.col;if(b.dataset.w)ED.w=+b.dataset.w;if(b.dataset.zc)ED.zc=b.dataset.zc;renderED()});
-$('#edopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ED||ED.playing)return;
+$('#edview').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ED||ED.playing)return;ED.view=b.dataset.view;renderED()});
+function saveRoster(){const v=($('#edroster').value||'').replace(/[<>&"']/g,'').split(/[,;\n]/).map(x=>x.trim().slice(0,12)).filter(Boolean).slice(0,40);ROS.set(v);buildInsp();renderED()}
+$('#edopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ED||ED.playing)return;if(b.dataset.iact=='saveroster'){saveRoster();return}
  if(b.dataset.tpl!==undefined){edSnap();cf().players=b.dataset.tpl=='x'?[]:tplPl(+b.dataset.tpl);ED.sel=null;buildInsp()}
  else if(b.dataset.view)ED.view=b.dataset.view;renderED()});
-$('#edinsp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ED)return;if(b.dataset.iact=='saveroster'){const v=($('#edroster').value||'').replace(/[<>&"']/g,'').split(/[,;\n]/).map(x=>x.trim().slice(0,12)).filter(Boolean).slice(0,40);ROS.set(v);buildInsp();return}if(!ED.sel)return;if(b.dataset.rn!==undefined){const o=selObj();if(o&&ED.sel.t=='p'){edSnap();if(b.dataset.rn)o.nm=b.dataset.rn;else delete o.nm;buildInsp();renderED()}return}const o=selObj();if(!o)return;const dt=b.dataset,t=ED.sel.t;
+$('#edinsp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ED)return;if(!ED.sel)return;if(b.dataset.rn!==undefined){const o=selObj();if(o&&ED.sel.t=='p'){edSnap();if(b.dataset.rn)o.nm=b.dataset.rn;else delete o.nm;buildInsp();renderED()}return}const o=selObj();if(!o)return;const dt=b.dataset,t=ED.sel.t;
  if(dt.iact=='del'){edDel();return}if(dt.iact=='dup'){edDup();return}if(dt.iact=='desel'){setSel(null);return}
  edSnap();
  if(dt.ip)o.t=dt.ip;
