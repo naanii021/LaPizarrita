@@ -194,10 +194,12 @@ details.ros{margin-top:10px}details.ros summary{cursor:pointer;font-size:12.5px;
       <select id="gLvl" class="s"><option value="">Cualquier perfil</option><option value="ni">Niños · Iniciación</option><option value="nc">Niños · Competición</option><option value="ai">Adultos · Iniciación</option><option value="aa">Adultos · Avanzado</option><option value="ac">Adultos · Competición</option></select>
       <select id="gTipo" class="s"><option value="auto">Automático (según perfil)</option><option value="mixta">Clase mixta</option><option value="fisico">Físico</option><option value="tecnica">Técnica de golpes</option><option value="dir">Direcciones y profundidad</option><option value="tactica">Táctica</option><option value="sit">Situaciones de partido</option></select>
       <select id="gGt" class="s"><option value="">Juego del día: cualquiera</option><option>Condicionado</option><option>Puntos y presión</option><option>Superioridad</option><option>Rey de pista / torneo</option></select>
+      <select id="gClima" class="s"><option value="">Clima: normal</option><option value="humedad">Niebla / cristales mojados</option><option value="suelo">Suelo mojado (resbala)</option><option value="viento">Viento</option><option value="calor">Calor</option><option value="frio">Frío</option></select>
+      <button class="btn g" id="gClimaAuto" type="button">Detectar clima</button>
       <select id="gDur" class="s"><option value="2">60 min (normal)</option><option value="3">90 min (con recuperación)</option></select>
       <button class="btn l" id="gen">Generar clase de hoy</button>
     </div>
-    <div id="pdesc" class="hint" style="color:#ccc;margin-top:8px"></div>
+    <div id="pdesc" class="hint" style="color:#ccc;margin-top:8px"></div><div id="clnote" class="hint" style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#1d2b0a;color:#d6f27a" hidden></div>
     <div class="grid" id="opts" style="margin-top:12px"></div>
   </div>
   <div class="filters">
@@ -484,20 +486,40 @@ aa:{n:'Adultos · Avanzado',levels:['Intermedio','Avanzado'],aud:['A','T'],cap:1
  blocks:[{t:'Calentamiento',m:['calent'],n:1},{t:'Secuencias con carro',m:['cesto'],n:1},{t:'Control / dirección',m:['control'],n:1},{t:'Táctica',m:['tactica'],n:1},{t:'Juego o situaciones',m:['juego','partido'],n:1},{t:'Vuelta a la calma',m:['calma'],n:1}]},
 ac:{n:'Adultos · Competición',levels:['Avanzado','Competición'],aud:['A','T'],cap:15,desc:'Hasta 4 alumnos. Alta velocidad y bola viva: poco carro, mucha situación de partido y táctica (análisis de rival, cambio de plan), más control y físico según momento de temporada.',
  blocks:[{t:'Calentamiento',m:['calent'],n:1},{t:'Físico',m:['fisico'],n:1,long:1},{t:'Técnica con carro (alto nivel)',m:['cesto'],n:1},{t:'Situaciones de partido',m:['partido'],n:2},{t:'Táctica',m:['tactica'],n:1},{t:'Juego',m:['juego'],n:1},{t:'Vuelta a la calma',m:['calma'],n:1}]}};
+const CLIMA={humedad:{n:'Niebla / cristales mojados',t:'Cristales mojados: la bola pierde velocidad y bota bajo e irregular en la pared, y con niebla se ve peor. Se evitan los ejercicios de pared y se priorizan red, volea, bandeja, saque y control a ras de suelo.'},suelo:{n:'Suelo mojado',t:'Suelo mojado: riesgo de resbalar. Se evitan sprints, frenadas y cambios bruscos; más técnica estática, carro y control.'},viento:{n:'Viento',t:'Viento: las bolas altas se desvían. Menos globo y remate; más juego bajo y control antes que potencia.'},calor:{n:'Calor',t:'Calor: menos carga física y pausas de hidratación cada 8-10 min.'},frio:{n:'Frío',t:'Frío: amplía el calentamiento 3-5 min y evita arrancar con esfuerzo máximo.'}};
+const WALLRE=/pared|cristal|reja|rebote|contrapared|muro/i;
+const wallLvl=e=>{if(e._wl!==undefined)return e._wl;const s=(e.name||'')+' '+(e.shots||[]).join(' ');e._wl=WALLRE.test(s)?2:WALLRE.test((e.desc||[]).join(' ')+' '+(e.goal||'')+' '+(e.vars||[]).join(' '))?1:0;return e._wl};
+const clk=()=>($('#gClima')&&$('#gClima').value)||'';
+const exTx=e=>((e.name||'')+' '+(e.shots||[]).join(' '));
+const isMv=e=>e.mode=='fisico'||/desplaz|aceler|reacci|sprint|carrera|agilidad/i.test(exTx(e));
+function climPen(e){const c=clk();if(!c)return 0;const w=wallLvl(e),s=exTx(e);
+ if(c=='humedad')return (w==2?4:w==1?1.2:0)-(/volea|bandeja|saque|remate|red/i.test(s)?.4:0);
+ if(c=='suelo')return (isMv(e)?3:0)+(/giro|lateral|cambio de dir/i.test(s)?1:0);
+ if(c=='viento')return (/globo/i.test(s)?2.2:0)+(/remate|v[ií]bora|bandeja/i.test(s)?.8:0);
+ if(c=='calor')return e.mode=='fisico'?1.5:0;
+ return 0}
+function climCond(e){const c=clk();if(!c)return '';const w=wallLvl(e),s=exTx(e);
+ if(c=='humedad'&&w>=1)return 'Cristales mojados: no busques el rebote; si la bola toca pared, déjala morir y repite el punto.';
+ if(c=='suelo'&&isMv(e))return 'Suelo mojado: pasos cortos, sin sprints ni frenadas bruscas; reduce el espacio.';
+ if(c=='viento'&&/globo/i.test(s))return 'Viento: globos más bajos y cortos; ajusta según el lado del viento.';
+ if(c=='viento'&&/remate|v[ií]bora|bandeja/i.test(s))return 'Viento: primero control, después potencia.';
+ if(c=='calor'&&e.mode=='fisico')return 'Calor: pausa de hidratación cada 8-10 min.';
+ return ''}
+const mkIt=(e,m)=>{const o={id:e.id,m};const c=climCond(e);if(c)o.c=c;return o};
 const okLvl=e=>{const p=PERF[$('#gLvl').value];return ES[e.id]!='descartado'&&(!p||(e.level.some(l=>p.levels.includes(l))&&p.aud.includes(e.aud)))};
 function genPerf(f,p){
  const L=EX.filter(okLvl),used=[],long=+$('#gDur').value==3;
  const take=(pool,n)=>{const r=sh(pool.filter(e=>!used.includes(e.id))).slice(0,n);r.forEach(e=>used.push(e.id));return r};
- const it=a=>a.map(e=>({id:e.id,m:Math.min(e.min,p.cap)}));
+ const it=a=>a.map(e=>mkIt(e,Math.min(e.min,p.cap)));
  return {name:p.n+' · '+f,focus:f,blocks:p.blocks.filter(b=>!b.long||long).map(b=>{const pool=L.filter(e=>b.m.includes(e.mode));let r=take(pool.filter(e=>match(e,f)),b.n);if(r.length<b.n)r.push(...take(pool,b.n-r.length));return {n:b.t,items:it(r)}})};
 }
 
 const match=(e,f)=>e.focus.includes('todos')||e.focus.includes(f)||(f=='hibrido'&&(e.focus.includes('ataque')||e.focus.includes('defensa')));
 const recentIds=()=>H().slice(0,6).flatMap(h=>h.ids||[]);
-const sh=a=>{const r=recentIds(),gg=$('#gGt')?$('#gGt').value:'';return a.map(x=>[Math.random()-(gg&&x.gt==gg?1.5:0)+(r.includes(x.id)?2:0)+(H().some(h=>(h.ids||[]).includes(x.id))?0:-0.3)-(x.custom?0.5:0)-(FAV.has('ex:'+x.id)?0.35:0)-(ES[x.id]=='aprobado'?0.4:ES[x.id]=='probado'?0.2:0),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])};
+const sh=a=>{const r=recentIds(),gg=$('#gGt')?$('#gGt').value:'';return a.map(x=>[climPen(x)+Math.random()-(gg&&x.gt==gg?1.5:0)+(r.includes(x.id)?2:0)+(H().some(h=>(h.ids||[]).includes(x.id))?0:-0.3)-(x.custom?0.5:0)-(FAV.has('ex:'+x.id)?0.35:0)-(ES[x.id]=='aprobado'?0.4:ES[x.id]=='probado'?0.2:0),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])};
 const TPS={mixta:['Técnica','Táctica','Direcciones y profundidad','Situaciones de partido'],fisico:['Físico'],tecnica:['Técnica'],dir:['Direcciones y profundidad'],tactica:['Táctica'],sit:['Situaciones de partido']};
 function norm(t){const it=t.blocks.flatMap(b=>b.items);if(!it.length)return;const target=$('#gDur').value=='3'?90:60,tot=it.reduce((a,i)=>a+Number(i.m),0),k=target/tot;it.forEach(i=>i.m=Math.max(3,Math.round(i.m*k)));const diff=target-it.reduce((a,i)=>a+i.m,0);if(diff){const g=it.reduce((a,i)=>i.m>a.m?i:a,it[0]);g.m+=diff}}
-function gen(f){const t=gen1(f);norm(t);return t}
+function gen(f){const t=gen1(f);if(clk())t.clima=clk();norm(t);return t}
 function gen1(f){
  if($('#gTipo').value=='auto'&&PERF[$('#gLvl').value])return genPerf(f,PERF[$('#gLvl').value]);
  const L=EX.filter(okLvl),used=[],take=(pool,n=1)=>{const r=sh(pool.filter(e=>!used.includes(e.id))).slice(0,n);r.forEach(e=>used.push(e.id));return r};
@@ -506,7 +528,7 @@ function gen1(f){
  if(f=='hibrido'){pr=[...take(main.filter(e=>e.focus.includes('ataque'))),...take(main.filter(e=>e.focus.includes('defensa')))];pr.push(...take(main.filter(e=>match(e,f)),Math.max(0,nP-pr.length)))}
  else pr=take(main.filter(e=>match(e,f)),nP);
  if(pr.length<nP)pr.push(...take(main,nP-pr.length));
- const it=a=>a.map(e=>({id:e.id,m:e.min}));
+ const it=a=>a.map(e=>mkIt(e,e.min));
  return {name:'Clase '+f,focus:f,blocks:[{n:"Calentamiento",items:it(take(tp('Calentamiento')))},{n:"Parte principal",items:it(pr)},{n:"Juego",items:it(take(tp('Juego')))},{n:"Vuelta a la calma",items:it(take(tp('Vuelta a la calma')))}]};
 }
 const dias=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
@@ -520,6 +542,11 @@ const GR={cesto:'Carro',control:'Control',tactica:'Táctica',partido:'Partido',j
 function mix(t){const c={};let tot=0;t.blocks.flatMap(b=>b.items).forEach(i=>{const m=byId(i.id).mode;if(GR[m]){c[m]=(c[m]||0)+i.m;tot+=i.m}});return Object.entries(c).map(([m,v])=>GR[m]+' '+Math.round(100*v/tot)+'%').join(' · ')}
 $('#gLvl').onchange=()=>{const p=PERF[$('#gLvl').value];$('#pdesc').textContent=p?p.desc:'';if(p)$('#gTipo').value='auto'};
 $('#gen').onclick=showOpts;
+function clNote(){const c=clk(),n=$('#clnote');n.hidden=!c;if(c)n.textContent=CLIMA[c].t}
+$('#gClima').onchange=()=>{clNote();if($('#opts').children.length)showOpts()};
+$('#gClimaAuto').onclick=async()=>{const b=$('#gClimaAuto'),n=$('#clnote');b.textContent='…';try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=39.4753&longitude=-6.3724&current=temperature_2m,precipitation,weather_code,wind_speed_10m');const c=(await r.json()).current,wc=c.weather_code;
+ let k='';if([45,48,51,53,55,56,57,61,63,65,66,67,80,81,82].includes(wc)||c.precipitation>0.1)k='humedad';else if(c.wind_speed_10m>=25)k='viento';else if(c.temperature_2m>=32)k='calor';else if(c.temperature_2m<=6)k='frio';
+ $('#gClima').value=k;clNote();n.hidden=false;n.textContent='Cáceres ahora: '+Math.round(c.temperature_2m)+' °C, viento '+Math.round(c.wind_speed_10m)+' km/h'+(k?'. Aplicado: '+CLIMA[k].n+'. ':'. Sin condiciones especiales. ')+(k?CLIMA[k].t:'');if($('#opts').children.length)showOpts()}catch(_){n.hidden=false;n.textContent='No se pudo consultar el clima (¿sin conexión?). Elígelo a mano.'}b.textContent='Detectar clima'};
 $('#opts').addEventListener('click',e=>{const d=e.target.dataset;if(d.pk){curSesId=null;$('#sObj').value=''}
  if(d.rg){prop[d.rg]=gen(d.rg);const keep=Object.assign({},prop);showOpts2(keep)}
  if(d.pk){cur=JSON.parse(JSON.stringify(prop[d.pk]));$('#grp').value='Clase de '+d.pk+' · '+dias;sess();$('#sess').scrollIntoView({behavior:'smooth'})}});
@@ -531,12 +558,12 @@ $('#tplSel').innerHTML=TPL.map((t,i)=>`<option value="${i}">${t.name}</option>`)
 $('#tplSel').onchange=e=>{curSesId=null;cur=JSON.parse(JSON.stringify(TPL[e.target.value]));sess()};
 function sess(){
  $('#sess').innerHTML=cur.blocks.map((b,bi)=>`<div class="blk"><h3>${b.n}<button class="btn g" data-add="${bi}">+ ejercicio</button></h3>${b.items.map((it,ii)=>`<div class="row"><span>${(byId(it.id)||{name:'(eliminado)'}).name}</span><input type="number" min="1" value="${it.m}" data-m="${bi},${ii}"> min<select class="cp" data-cp="${bi},${ii}"><option value="">Ideas...</option>${CONDS.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn g" data-sw="${bi},${ii}" title="Cambiar por otro">&#8635;</button><button class="btn g" data-rm="${bi},${ii}">&times;</button><input class="cond" data-c="${bi},${ii}" maxlength="140" placeholder="Condición / reto (ej. 5 fallos entre todos = 5 flexiones)" value="${esc(it.c||'')}"></div>`).join('')||'<div class="hint">Vacío</div>'}</div>`).join('');
- const t=cur.blocks.flatMap(b=>b.items).reduce((a,i)=>a+Number(i.m),0);$('#tot').textContent='Total: '+t+' min';
+ const t=cur.blocks.flatMap(b=>b.items).reduce((a,i)=>a+Number(i.m),0);$('#tot').textContent='Total: '+t+' min'+(cur.clima&&CLIMA[cur.clima]?' · Clima: '+CLIMA[cur.clima].n:'');
 }
 $('#sess').addEventListener('click',e=>{const d=e.target.dataset;
  if(d.sw){const[b,i]=d.sw.split(',');const it=cur.blocks[b].items[i],ty=byId(it.id).type;const used=cur.blocks.flatMap(x=>x.items.map(y=>y.id));
-  const pool=EX.filter(x=>x.type==ty&&!used.includes(x.id)&&okLvl(x)&&(!cur.focus||match(x,cur.focus)));
-  if(pool.length){const n=pool[Math.floor(Math.random()*pool.length)];cur.blocks[b].items[i]={id:n.id,m:n.min,c:it.c};sess()}}
+  let pool=EX.filter(x=>x.type==ty&&!used.includes(x.id)&&okLvl(x)&&(!cur.focus||match(x,cur.focus)));const okp=pool.filter(x=>climPen(x)<2);if(okp.length)pool=okp;
+  if(pool.length){const n=pool[Math.floor(Math.random()*pool.length)];cur.blocks[b].items[i]={id:n.id,m:n.min,c:clk()?climCond(n):it.c};sess()}}
  if(d.rm){const[b,i]=d.rm.split(',');cur.blocks[b].items.splice(i,1);sess()}
  if(d.add!==undefined){const b=d.add;$('#pk').innerHTML='<button class="x">&times;</button><h3>Elegir ejercicio</h3>'+EX.map(x=>`<div class="row"><span>${x.name} <small class="meta">${x.type} · ${x.min} min</small></span><button class="btn l" data-pick="${b},${x.id},${x.min}">Añadir</button></div>`).join('');$('#picker').classList.add('on')}});
 $('#sess').addEventListener('change',e=>{const cp=e.target.dataset.cp;if(cp&&e.target.value){const[b,i]=cp.split(',');cur.blocks[b].items[i].c=e.target.value;sess()}});
