@@ -147,6 +147,12 @@ main select option{background:#1d221a;color:#eef2e8}
 details.ros{margin-top:10px}details.ros summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#4c5246}
 @media(orientation:portrait){.edleft{position:static;width:100%}#edcourt{margin:0 auto}}
 @media(max-width:700px){#edsheet{padding:0 8px 12px}.tile{width:calc(25% - 6px);min-width:70px}.edbar .edt{display:none}.edbar{gap:5px}.edbar .btn.sm{padding:6px 8px;font-size:12px}}
+.srx{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.srt{position:relative;flex:none;width:96px;cursor:pointer;border-radius:10px;overflow:hidden;background:#1f7a4d;align-self:flex-start}.srt svg{display:block;width:100%}.srn{position:absolute;left:4px;bottom:4px;background:#000a;color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px}
+.srb{flex:1;min-width:0}.srh b{font-size:15.5px}.srb .goal{margin:3px 0 6px}.srb details{margin:4px 0 8px;background:var(--s2);border-radius:10px;padding:8px 10px}.srb summary{cursor:pointer;font-weight:700;font-size:13px}.srb details ul{margin:6px 0 4px;padding-left:18px;font-size:13.5px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.srcs input[type=number]{width:62px;padding:6px}.srx input.cond{display:block;width:100%;margin-top:8px;padding:8px 10px;border:1px dashed #5b6652;border-radius:8px;font:inherit}
+ul.ol{list-style:none;padding:0;margin:8px 0}ul.ol li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:13px}ul.ol .ot{flex:none;width:46px;border-radius:8px;overflow:hidden;background:#1f7a4d;cursor:pointer}ul.ol .ot svg,.srt svg{display:block;width:100%!important;height:auto!important;aspect-ratio:12/22}
+@media(max-width:700px){.srt{width:74px}}
+.srcs select.cp{max-width:100%;min-width:0;flex:1 1 120px}
 /* hojas y ventanas se quedan claras (lectura/impresión) */
 .sheet,.picker .box{--ink:#0e0e0e;color:#0e0e0e;--line:#dfe2d8;--mut:#6b6f66;--card:#fff;--s2:#eef0e6}
 .sheet .btn{background:#0e0e0e;color:#fff;border-color:#0e0e0e}.sheet .btn.on,.sheet .btn.lime,.sheet .btn.l{background:var(--lime);color:#0e0e0e;border-color:var(--lime)}
@@ -534,10 +540,8 @@ function gen1(f){
 const dias=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
 $('#hoy').textContent='Clase de hoy · '+dias;
 let prop={};
-function showOpts(){
- FOCI.forEach(([k])=>prop[k]=gen(k));
- $('#opts').innerHTML=FOCI.map(([k,n,d])=>`<div class="card" style="cursor:default;color:var(--ink)"><div class="b"><h3>${n}</h3><div class="meta">${d}</div><div class="meta">${mix(prop[k])}</div><ul style="font-size:13px">${prop[k].blocks.flatMap(b=>b.items).map(i=>`<li>${byId(i.id).name} <span class="meta">${i.m}'</span></li>`).join('')}</ul><button class="btn l" data-pk="${k}">Elegir</button> <button class="btn g" data-rg="${k}">&#8635;</button></div></div>`).join('');
-}
+const optsHtml=()=>FOCI.map(([k,n,d])=>`<div class="card" style="cursor:default;color:var(--ink)"><div class="b"><h3>${n}</h3><div class="meta">${d}</div><div class="meta">${mix(prop[k])}</div><ul class="ol">${prop[k].blocks.flatMap(b=>b.items).map(i=>{const e=byId(i.id);return `<li><span class="ot" data-fi="${e.id}">${court(e.diagram,e)}</span><div><b>${e.name}</b> <span class="meta">${i.m}'</span><div class="meta">${e.goal||''}</div></div></li>`}).join('')}</ul><button class="btn l" data-pk="${k}">Elegir</button> <button class="btn g" data-rg="${k}">&#8635;</button></div></div>`).join('');
+function showOpts(){FOCI.forEach(([k])=>prop[k]=gen(k));$('#opts').innerHTML=optsHtml()}
 const GR={cesto:'Carro',control:'Control',tactica:'Táctica',partido:'Partido',juego:'Juego libre',motriz:'Juego/motricidad',fisico:'Físico'};
 function mix(t){const c={};let tot=0;t.blocks.flatMap(b=>b.items).forEach(i=>{const m=byId(i.id).mode;if(GR[m]){c[m]=(c[m]||0)+i.m;tot+=i.m}});return Object.entries(c).map(([m,v])=>GR[m]+' '+Math.round(100*v/tot)+'%').join(' · ')}
 $('#gLvl').onchange=()=>{const p=PERF[$('#gLvl').value];$('#pdesc').textContent=p?p.desc:'';if(p)$('#gTipo').value='auto'};
@@ -547,20 +551,27 @@ $('#gClima').onchange=()=>{clNote();if($('#opts').children.length)showOpts()};
 $('#gClimaAuto').onclick=async()=>{const b=$('#gClimaAuto'),n=$('#clnote');b.textContent='…';try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=39.4753&longitude=-6.3724&current=temperature_2m,precipitation,weather_code,wind_speed_10m');const c=(await r.json()).current,wc=c.weather_code;
  let k='';if([45,48,51,53,55,56,57,61,63,65,66,67,80,81,82].includes(wc)||c.precipitation>0.1)k='humedad';else if(c.wind_speed_10m>=25)k='viento';else if(c.temperature_2m>=32)k='calor';else if(c.temperature_2m<=6)k='frio';
  $('#gClima').value=k;clNote();n.hidden=false;n.textContent='Cáceres ahora: '+Math.round(c.temperature_2m)+' °C, viento '+Math.round(c.wind_speed_10m)+' km/h'+(k?'. Aplicado: '+CLIMA[k].n+'. ':'. Sin condiciones especiales. ')+(k?CLIMA[k].t:'');if($('#opts').children.length)showOpts()}catch(_){n.hidden=false;n.textContent='No se pudo consultar el clima (¿sin conexión?). Elígelo a mano.'}b.textContent='Detectar clima'};
-$('#opts').addEventListener('click',e=>{const d=e.target.dataset;if(d.pk){curSesId=null;$('#sObj').value=''}
+$('#opts').addEventListener('click',e=>{const fi=e.target.closest('[data-fi]');if(fi){backSes=null;detail(fi.dataset.fi);return}const d=e.target.dataset;if(d.pk){curSesId=null;$('#sObj').value=''}
  if(d.rg){prop[d.rg]=gen(d.rg);const keep=Object.assign({},prop);showOpts2(keep)}
  if(d.pk){cur=JSON.parse(JSON.stringify(prop[d.pk]));$('#grp').value='Clase de '+d.pk+' · '+dias;sess();$('#sess').scrollIntoView({behavior:'smooth'})}});
-function showOpts2(keep){const k=Object.keys(keep);FOCI.forEach(([f])=>prop[f]=keep[f]);
- $('#opts').innerHTML=FOCI.map(([k,n,d])=>`<div class="card" style="cursor:default;color:var(--ink)"><div class="b"><h3>${n}</h3><div class="meta">${d}</div><div class="meta">${mix(prop[k])}</div><ul style="font-size:13px">${prop[k].blocks.flatMap(b=>b.items).map(i=>`<li>${byId(i.id).name} <span class="meta">${i.m}'</span></li>`).join('')}</ul><button class="btn l" data-pk="${k}">Elegir</button> <button class="btn g" data-rg="${k}">&#8635;</button></div></div>`).join('')}
+function showOpts2(keep){FOCI.forEach(([f])=>prop[f]=keep[f]);$('#opts').innerHTML=optsHtml()}
 // sesiones
 let cur=JSON.parse(JSON.stringify(TPL[0]));
 $('#tplSel').innerHTML=TPL.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');
 $('#tplSel').onchange=e=>{curSesId=null;cur=JSON.parse(JSON.stringify(TPL[e.target.value]));sess()};
+function srow(it,bi,ii){const e=byId(it.id);if(!e)return `<div class="row"><span>(eliminado)</span><button class="btn g" data-rm="${bi},${ii}">&times;</button></div>`;
+ const np=e.diagram&&e.diagram.steps&&e.diagram.steps.length;
+ return `<div class="srx"><div class="srt" data-fi="${e.id}" title="Ver ficha completa">${court(e.diagram,e)}${np?`<span class="srn">${np+1} pasos</span>`:''}</div><div class="srb">
+  <div class="srh"><b>${e.name}</b> <span class="chip t">${e.type}</span>${e.gt?`<span class="chip" style="background:#ffd84d;color:#111">${e.gt}</span>`:''}${hasVid(e)?'<span class="chip" style="background:#ff4d6d;color:#fff">Vídeo</span>':''}</div>
+  <div class="meta goal">${e.goal||''}</div>
+  <details><summary>Cómo se hace</summary><div class="meta" style="margin-top:6px"><b>Desarrollo</b></div><ul>${(e.desc||[]).map(x=>`<li>${x}</li>`).join('')}</ul>${e.kpi?`<div class="kpi"><b>Objetivo medible:</b> ${e.kpi}</div>`:''}${(e.vars||[]).length?`<div style="margin-top:6px">${varsHtml(e)}</div>`:''}${(e.errors||[]).length?`<div class="meta" style="margin-top:6px"><b>Errores comunes:</b> ${e.errors.join(' · ')}</div>`:''}<button class="btn g sm" data-fi="${e.id}" style="margin-top:8px">Ver ficha completa</button></details>
+  <div class="srcs"><input type="number" min="1" value="${it.m}" data-m="${bi},${ii}"> min<select class="cp" data-cp="${bi},${ii}"><option value="">Ideas...</option>${CONDS.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn g" data-sw="${bi},${ii}" title="Cambiar por otro">&#8635; Cambiar</button><button class="btn g" data-rm="${bi},${ii}" title="Quitar">&times;</button></div>
+  <input class="cond" data-c="${bi},${ii}" maxlength="140" placeholder="Condición / reto (ej. 5 fallos entre todos = 5 flexiones)" value="${esc(it.c||'')}"></div></div>`}
 function sess(){
- $('#sess').innerHTML=cur.blocks.map((b,bi)=>`<div class="blk"><h3>${b.n}<button class="btn g" data-add="${bi}">+ ejercicio</button></h3>${b.items.map((it,ii)=>`<div class="row"><span>${(byId(it.id)||{name:'(eliminado)'}).name}</span><input type="number" min="1" value="${it.m}" data-m="${bi},${ii}"> min<select class="cp" data-cp="${bi},${ii}"><option value="">Ideas...</option>${CONDS.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn g" data-sw="${bi},${ii}" title="Cambiar por otro">&#8635;</button><button class="btn g" data-rm="${bi},${ii}">&times;</button><input class="cond" data-c="${bi},${ii}" maxlength="140" placeholder="Condición / reto (ej. 5 fallos entre todos = 5 flexiones)" value="${esc(it.c||'')}"></div>`).join('')||'<div class="hint">Vacío</div>'}</div>`).join('');
+ $('#sess').innerHTML=cur.blocks.map((b,bi)=>`<div class="blk"><h3><span>${b.n} <span class="meta">· ${b.items.reduce((a,i)=>a+Number(i.m),0)} min</span></span><button class="btn g" data-add="${bi}">+ ejercicio</button></h3>${b.items.map((it,ii)=>srow(it,bi,ii)).join('')||'<div class="hint">Vacío</div>'}</div>`).join('');
  const t=cur.blocks.flatMap(b=>b.items).reduce((a,i)=>a+Number(i.m),0);$('#tot').textContent='Total: '+t+' min'+(cur.clima&&CLIMA[cur.clima]?' · Clima: '+CLIMA[cur.clima].n:'');
 }
-$('#sess').addEventListener('click',e=>{const d=e.target.dataset;
+$('#sess').addEventListener('click',e=>{const fi=e.target.closest('[data-fi]');if(fi){backSes=null;detail(fi.dataset.fi);return}const d=e.target.dataset;
  if(d.sw){const[b,i]=d.sw.split(',');const it=cur.blocks[b].items[i],ty=byId(it.id).type;const used=cur.blocks.flatMap(x=>x.items.map(y=>y.id));
   let pool=EX.filter(x=>x.type==ty&&!used.includes(x.id)&&okLvl(x)&&(!cur.focus||match(x,cur.focus)));const okp=pool.filter(x=>climPen(x)<2);if(okp.length)pool=okp;
   if(pool.length){const n=pool[Math.floor(Math.random()*pool.length)];cur.blocks[b].items[i]={id:n.id,m:n.min,c:clk()?climCond(n):it.c};sess()}}
