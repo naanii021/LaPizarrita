@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0e0e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NORBA padel"><link rel="apple-touch-icon" href="icon-192.png"><title>NORBA padel · Biblioteca de ejercicios</title>
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0e0e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NORBA padel"><link rel="apple-touch-icon" href="icon-192.png"><title>NORBA padel · Biblioteca de ejercicios</title>
 <style>
 :root{--lime:#b6f000;--ink:#0e0e0e;--bg:#f5f6f1;--card:#fff;--mut:#6b6f66;--line:#dfe2d8;--court:#1f7a4d}
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -87,16 +87,51 @@ html,body{max-width:100%;overflow-x:hidden}.filters>*{min-width:0}.filters selec
  #pista h4{font-size:12px;margin:7px 0 2px;text-transform:uppercase;letter-spacing:.04em}#pista ul{padding-left:16px;margin:2px 0}.pcond{font-size:13.5px;padding:6px 9px;margin:5px 0}.pnext{font-size:12px;padding:8px 10px;margin-top:8px}.phead{font-size:11px}.phead .btn{padding:5px 9px;font-size:11px}.pbar{margin:5px 0}
  .srow,.srow:has(.sct.big){grid-template-columns:48px 88px 1fr;gap:8px}.srow .sct,.srow .sct.big{width:100%;max-width:none}.srow>div:last-child{grid-column:auto;font-size:13.5px}.srow .stm{font-size:12px;padding:5px 2px}
 }
+
+/* ===== tema oscuro deportivo ===== */
+:root{--ink:#eef2e8;--bg:#0b0d0a;--card:#151913;--line:#262c22;--mut:#8f9a86;--tx:#eef2e8;--s2:#1d221a}
+body{background:var(--bg);color:var(--tx);background-image:radial-gradient(900px 420px at 85% -10%,#1d2b0a 0,transparent 70%)}
+header{background:#070806cc;backdrop-filter:blur(8px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);padding:10px 18px}
+header h1{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.1}header h1 small{display:block;font-size:11px;font-weight:500;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+header .lg{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--lime)}
+nav button{background:var(--s2);color:#cfd6c7;transition:.15s}nav button:hover{background:#2a3125}nav button.on{background:var(--lime);color:#0e0e0e}
+.hero{display:flex;align-items:center;gap:22px;background:linear-gradient(135deg,#1c2a08,#10150c 60%);border:1px solid #2c3a18;padding:24px;box-shadow:0 10px 40px #0008}
+.hero .hlg{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 3px var(--lime),0 8px 30px #b6f00033;flex:none}.hero h2{font-size:32px;letter-spacing:-.02em}.hero p{color:#aab5a0}
+.hc{background:var(--card);color:var(--tx);border-color:var(--line);transition:.15s}.hc:hover{border-color:var(--lime);transform:translateY(-2px)}.hc span{color:var(--mut)}
+.hc.big{background:var(--lime);color:#0e0e0e;border-color:var(--lime)}.hc.big span{color:#2b3a00}
+.card{background:var(--card);border-color:var(--line);transition:.15s}.card:hover{border-color:var(--lime);transform:translateY(-2px);box-shadow:0 8px 24px #0008}
+.blk{background:var(--card);border-color:var(--line);color:var(--tx)}
+.chip{background:var(--s2);color:#cfd6c7}
+.filters input,.filters select,textarea,select.s,main input:not([type=checkbox]):not([type=range]),main select,main textarea{background:var(--s2);color:var(--tx);border-color:#313a2b}
+::placeholder{color:#6e7a65}
+.btn{background:var(--s2);color:var(--tx);border:1px solid #313a2b}.btn:hover{border-color:var(--lime)}
+.btn.on,.btn.pri,.btn.lime{background:var(--lime);color:#0e0e0e;border-color:var(--lime)}
+h3,h4{color:var(--tx)}
+a{color:var(--lime)}
+.btn.g{background:var(--s2);color:var(--tx);border:1px solid #313a2b}.btn.g.on{background:var(--lime);color:#0e0e0e;border-color:var(--lime)}.btn.l{background:var(--lime);color:#0e0e0e}
+.chip.t{background:var(--lime);color:#0e0e0e}
+main select option{background:#1d221a;color:#eef2e8}
+.sheet .btn.g{background:#eee;color:#0e0e0e;border-color:#ddd}.sheet .btn.g.on{background:var(--lime);border-color:var(--lime)}
+.row select,.blk select{background:var(--s2)!important;color:var(--tx)!important;border:1px solid #313a2b!important}
+@media(max-width:700px){header{position:static;padding:10px 12px}nav{gap:5px}nav button{padding:8px 10px;font-size:13px;flex:1 1 auto}.hgrid{grid-template-columns:1fr 1fr;gap:10px}.hc{padding:14px;min-height:80px}.hc b{font-size:15px}.hc span{font-size:12.5px}.hc.big{grid-column:1/-1}}
+/* hojas y ventanas se quedan claras (lectura/impresión) */
+.sheet,.picker .box{--ink:#0e0e0e;color:#0e0e0e;--line:#dfe2d8;--mut:#6b6f66;--card:#fff;--s2:#eef0e6}
+.sheet .btn{background:#0e0e0e;color:#fff;border-color:#0e0e0e}.sheet .btn.on,.sheet .btn.lime{background:var(--lime);color:#0e0e0e}
+.sheet .chip{background:#eef0e6;color:#0e0e0e}
+.sheet input,.sheet select,.sheet textarea{background:#fff;color:#0e0e0e;border-color:#dfe2d8}
+.sheet .blk,.sheet .card{background:#fff;color:#0e0e0e}
+.sheet h3,.sheet h4,.sheet a{color:inherit}.sheet select,.sheet .blk select{background:#fff!important;color:#0e0e0e!important;border-color:#dfe2d8!important}
+@media(max-width:700px){header h1 small{display:none}header .lg{width:36px;height:36px}.hero{gap:14px;padding:16px}.hero .hlg{width:72px;height:72px}.hero h2{font-size:22px}}
 </style>
 </head>
 <body>
 <header>
-  <h1 id="logo" style="cursor:pointer"><b>NORBA</b> padel · Biblioteca de ejercicios</h1>
+  <h1 id="logo" style="cursor:pointer"><img src="logo.png" alt="NORBA padel" class="lg"><span><b>NORBA</b> padel<small>Biblioteca y clases</small></span></h1>
   <nav><button id="n0" class="on">Inicio</button><button id="n1">Ejercicios</button><button id="n2">Sesiones</button><button id="n4">Mis ejercicios</button><button id="n3">Guía / app</button></nav>
 </header>
 <main>
 <section id="v0">
-  <div class="hero"><h2>Buenas, profe</h2><p>NORBA padel · biblioteca de ejercicios, clases y pizarra</p></div>
+  <div class="hero"><img src="logo.png" alt="NORBA padel" class="hlg"><div><h2>Buenas, profe</h2><p>Escuela de pádel · biblioteca de ejercicios, clases y pizarra</p></div></div>
   <div class="hgrid">
    <button class="hc big" data-go="gen"><b>Generar clase de hoy</b><span>2-3 propuestas (defensa, ataque, híbrido) según el perfil del grupo</span></button>
    <button class="hc" data-go="board"><b>Pizarra rápida</b><span>Dibuja una jugada en grande y expórtala como imagen</span></button>
